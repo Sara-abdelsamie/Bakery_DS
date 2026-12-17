@@ -86,5 +86,21 @@ void clearAll(){
     tail = nullptr;
     size = 0;
 }
+//returns data at a specific Position 3lshan node and data are private so we need to access data outside the class
+ T* getAt(int index) {
+
+    if (index < 0 || index >= size) {
+        return nullptr;
+    }
+
+    Node* current = head;
+
+    for (int i = 0; i < index; i++) {
+        current = current->next;
+    }
+
+    return &(current->data);
+ }
+
 };
 #endif
