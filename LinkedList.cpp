@@ -126,5 +126,24 @@ public:
             current = current->next;
         }
     }
+
+    T* verifyLogin(const string& username, const string& password)
+    {
+        Node* current = head;
+
+        while (current != nullptr)
+        {
+            if (current->data.getUsername() == username &&
+                current->data.getPassword() == password)
+            {
+                return &(current->data);
+            }
+
+            current = current->next;
+        }
+
+        return nullptr;
+    }
+
 };
 #endif
