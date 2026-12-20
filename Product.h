@@ -17,7 +17,7 @@ private:
  
 public:
     Product();             // needed because LinkedList does "new Node"
-    Product(string idIn, string nameIn, double priceIn, int stockIn, string dateIn);
+    Product(string ID, string NAME, double PRICE, int STOCK, string DATE);
  
     // Getters (getID is required by LinkedList)
     string getID() const;
@@ -38,6 +38,7 @@ public:
 };
  
 // ---------------- Helper functions that work on LinkedList<Product> ----------------
+void addDefaultProducts(LinkedList<Product>& list, string date);
 bool isValidDate(const string& d);                              // checks YYYY-MM-DD
 string generateProductID(const LinkedList<Product>& list);      // next free ID (P2801, P2802, ...)
 bool addProduct(LinkedList<Product>& list, string name, double price, int stock, string date);

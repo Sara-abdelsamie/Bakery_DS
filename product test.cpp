@@ -1,13 +1,12 @@
 #include "Product.h"
 
+
 int main() {
     LinkedList<Product> products;
     loadProducts(products, "products.txt");   // load saved data (empty on first run)
 
     if (products.isEmpty()) {                  // first run only: add a few products
-        addProduct(products, "Bread loaf", 13, 12, "2026-12-20");
-        addProduct(products, "Croissant", 16, 19, "2026-12-20");
-        addProduct(products, "Rolls pack", 31, 6, "2026-12-20");
+        addDefaultProducts(products,  "2026-12-20");
     }
 
     cout << "--- All products ---\n";
@@ -27,7 +26,8 @@ int main() {
     cout << "\n--- Available today ---\n";
     displayAvailableProducts(products);
 
-    products.deleteById("P2802");               // delete test
+    products.deleteById("P2802");
+    products.deleteById("P2814");// delete test
     saveProducts(products, "products.txt");     // save so it survives a restart
     return 0;
 }
