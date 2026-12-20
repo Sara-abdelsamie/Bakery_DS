@@ -2,7 +2,6 @@
 #include <iostream>
 #include "LinkedList.h"
 #include "Product.h"
-#include "ProductManager.h"
 #include "Order.h"
 #include "OrdersManager.h"
 
@@ -65,20 +64,32 @@ void adminMenu(LinkedList<Product>& products,
         switch (choice) {
 
         case 1:
-            // call Person 1's display 
+            products.display();
             break;
 
         case 2:
-            // call Person 1's add func
+            addProduct(products);
             break;
 
         case 3:
-            // call Person 1's adjust func
+            adjustProduct(products);
             break;
 
-        case 4:
-            // call Person 1's delete func
+        case 4: {
+            string productID;
+
+            cout << "Enter Product ID to delete: ";
+            cin >> productID;
+
+            if (products.deleteById(productID)) {
+                cout << "Product deleted successfully!\n";
+            }
+            else {
+                cout << "Product not found!\n";
+            }
+
             break;
+        }
 
         case 5:
             lowStockReport(products);
