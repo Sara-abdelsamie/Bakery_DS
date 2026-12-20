@@ -29,6 +29,24 @@ void Product::setPrice(double p) { price = p; }
 void Product::setStock(int s) { stock = s; }
 void Product::setProductionDate(string d) { productionDate = d; }
 
+// Adds the 12 starting products from the project description.
+// Call it only when the list is empty after loading (first run).
+// IDs are generated automatically, so they come out as P2801 ... P2812 in this order.
+void addDefaultProducts(LinkedList<Product>& list, string date) {
+    addProduct(list, "Bread loaf", 13, 12, date);
+    addProduct(list, "Croissant", 16, 19, date);
+    addProduct(list, "Muffin", 19, 26, date);
+    addProduct(list, "Cupcake", 22, 9, date);
+    addProduct(list, "Cookies box", 25, 16, date);
+    addProduct(list, "Baguette", 28, 23, date);
+    addProduct(list, "Rolls pack", 31, 6, date);
+    addProduct(list, "Cheese pastry", 34, 13, date);
+    addProduct(list, "Cinnamon roll", 37, 20, date);
+    addProduct(list, "Brownie", 40, 27, date);
+    addProduct(list, "Flatbread", 43, 10, date);
+    addProduct(list, "Donut", 46, 17, date);
+}
+
 // Prints one product on one line; shows OUT OF STOCK when stock is 0 (Feature 2)
 void Product::display() const {
     cout << id << " | " << name << " | " << price << " EGP | Stock: ";
