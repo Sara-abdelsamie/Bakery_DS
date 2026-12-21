@@ -1,10 +1,7 @@
 
+#include "AdminFunctions.h"
 #include <iostream>
-#include "LinkedList.h"
-#include "Product.h"
-#include "Order.h"
-#include "OrdersManager.hpp"
-#include "Admin.h"
+#include <string>
 
 using namespace std;
 
@@ -61,12 +58,18 @@ void adminMenu(LinkedList<Product>& products,
         cout << "8. Logout\n";
 
         cout << "Enter your choice: ";
-        cin >> choice;
+
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Invalid input! Enter a number.\n";
+            continue;
+        }
 
         switch (choice) {
 
         case 1:
-            products.display();
+            products.displayAll();
             break;
 
         case 2: {
