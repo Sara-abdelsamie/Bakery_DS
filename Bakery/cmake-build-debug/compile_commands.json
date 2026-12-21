@@ -1,0 +1,50 @@
+[
+{
+  "directory": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -g -std=gnu++14 -fdiagnostics-color=always -o CMakeFiles\\Bakery.dir\\main.cpp.obj -c \"C:\\Users\\nadaa\\Downloads\\files (1)\\Bakery_integrated_final\\Bakery\\main.cpp\"",
+  "file": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/main.cpp",
+  "output": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug/CMakeFiles/Bakery.dir/main.cpp.obj"
+},
+{
+  "directory": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -g -std=gnu++14 -fdiagnostics-color=always -o CMakeFiles\\Bakery.dir\\DailyStock.cpp.obj -c \"C:\\Users\\nadaa\\Downloads\\files (1)\\Bakery_integrated_final\\Bakery\\DailyStock.cpp\"",
+  "file": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/DailyStock.cpp",
+  "output": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug/CMakeFiles/Bakery.dir/DailyStock.cpp.obj"
+},
+{
+  "directory": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -g -std=gnu++14 -fdiagnostics-color=always -o CMakeFiles\\Bakery.dir\\Product.cpp.obj -c \"C:\\Users\\nadaa\\Downloads\\files (1)\\Bakery_integrated_final\\Bakery\\Product.cpp\"",
+  "file": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/Product.cpp",
+  "output": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug/CMakeFiles/Bakery.dir/Product.cpp.obj"
+},
+{
+  "directory": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -g -std=gnu++14 -fdiagnostics-color=always -o CMakeFiles\\Bakery.dir\\Order.cpp.obj -c \"C:\\Users\\nadaa\\Downloads\\files (1)\\Bakery_integrated_final\\Bakery\\Order.cpp\"",
+  "file": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/Order.cpp",
+  "output": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug/CMakeFiles/Bakery.dir/Order.cpp.obj"
+},
+{
+  "directory": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -g -std=gnu++14 -fdiagnostics-color=always -o CMakeFiles\\Bakery.dir\\OrdersManager.cpp.obj -c \"C:\\Users\\nadaa\\Downloads\\files (1)\\Bakery_integrated_final\\Bakery\\OrdersManager.cpp\"",
+  "file": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/OrdersManager.cpp",
+  "output": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug/CMakeFiles/Bakery.dir/OrdersManager.cpp.obj"
+},
+{
+  "directory": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -g -std=gnu++14 -fdiagnostics-color=always -o CMakeFiles\\Bakery.dir\\Admin.cpp.obj -c \"C:\\Users\\nadaa\\Downloads\\files (1)\\Bakery_integrated_final\\Bakery\\Admin.cpp\"",
+  "file": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/Admin.cpp",
+  "output": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug/CMakeFiles/Bakery.dir/Admin.cpp.obj"
+},
+{
+  "directory": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -g -std=gnu++14 -fdiagnostics-color=always -o CMakeFiles\\Bakery.dir\\AdminFunctions.cpp.obj -c \"C:\\Users\\nadaa\\Downloads\\files (1)\\Bakery_integrated_final\\Bakery\\AdminFunctions.cpp\"",
+  "file": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/AdminFunctions.cpp",
+  "output": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug/CMakeFiles/Bakery.dir/AdminFunctions.cpp.obj"
+},
+{
+  "directory": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\C__~1.EXE -g -std=gnu++14 -fdiagnostics-color=always -o CMakeFiles\\Bakery.dir\\Customer.cpp.obj -c \"C:\\Users\\nadaa\\Downloads\\files (1)\\Bakery_integrated_final\\Bakery\\Customer.cpp\"",
+  "file": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/Customer.cpp",
+  "output": "C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug/CMakeFiles/Bakery.dir/Customer.cpp.obj"
+}
+]

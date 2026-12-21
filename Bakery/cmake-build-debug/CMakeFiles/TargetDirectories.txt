@@ -1,0 +1,3 @@
+C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug/CMakeFiles/Bakery.dir
+C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug/CMakeFiles/edit_cache.dir
+C:/Users/nadaa/Downloads/files (1)/Bakery_integrated_final/Bakery/cmake-build-debug/CMakeFiles/rebuild_cache.dir
