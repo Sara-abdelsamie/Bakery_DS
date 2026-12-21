@@ -4,20 +4,22 @@
 
 #include "LinkedList.h"
 #include "Product.h"
-#include "Orders.h"
+#include "Order.h"
+#include "OrdersManager.hpp"
+#include "Admin.h"
 
 void adminLogin(
     LinkedList<Admin>& admins,
     LinkedList<Product>& products,
-    LinkedList<Order>& orders
+    OrderManager& orderManager
 );
 
 void adminMenu(LinkedList<Product>& products,
-    LinkedList<Order>& orders);
+    OrderManager& orderManager);
 
 void lowStockReport(LinkedList<Product>& products);
 
-void customerOrderCount(LinkedList<Order>& orders);
+void customerOrderCount(const OrderManager& orderManager);
 
 #endif
 

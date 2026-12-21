@@ -3,14 +3,15 @@
 #include "LinkedList.h"
 #include "Product.h"
 #include "Order.h"
-#include "OrdersManager.h"
+#include "OrdersManager.hpp"
+#include "Admin.h"
 
 using namespace std;
 
 void adminLogin(
     LinkedList<Admin>& admins,
     LinkedList<Product>& products,
-    LinkedList<Order>& orders
+    OrderManager& orderManager
 )
 {
     string username, password;
@@ -31,7 +32,7 @@ void adminLogin(
             cout << "\nLogin successful! Welcome, "
                 << loggedInAdmin->getUsername() << "!\n";
 
-            adminMenu(products, orders);
+            adminMenu(products, orderManager);
             return;
         }
         else
@@ -42,7 +43,7 @@ void adminLogin(
 }
 
 void adminMenu(LinkedList<Product>& products,
-    LinkedList<Order>& orders) {
+    OrderManager& orderManager) {
 
     int choice;
 
@@ -56,7 +57,8 @@ void adminMenu(LinkedList<Product>& products,
         cout << "4. Delete Product\n";
         cout << "5. Low Stock Report\n";
         cout << "6. Customer Order Count\n";
-        cout << "7. Logout\n";
+        cout << "7. Display All Orders\n";
+        cout << "8. Logout\n";
 
         cout << "Enter your choice: ";
         cin >> choice;
@@ -67,13 +69,61 @@ void adminMenu(LinkedList<Product>& products,
             products.display();
             break;
 
-        case 2:
-            addProduct(products);
-            break;
+        case 2: {
+            string name, date;
+            double price;
+            int stock;
 
-        case 3:
-            adjustProduct(products);
+            cout << "Enter product name: ";
+            getline(cin >> ws, name);
+
+            cout << "Enter price: ";
+            cin >> price;
+
+            cout << "Enter stock: ";
+            cin >> stock;
+
+            cout << "Enter production date (YYYY-MM-DD): ";
+            cin >> date;
+
+            if (addProduct(products, name, price, stock, date)) {
+                cout << "Product added successfully!\n";
+                saveProducts(products, "products.txt");
+            }
+            else {
+                cout << "Invalid product information or product already exists!\n";
+            }
+
             break;
+        }
+
+        case 3: {
+            string id, date;
+            double price;
+            int stock;
+
+            cout << "Enter Product ID to adjust: ";
+            cin >> id;
+
+            cout << "Enter new price: ";
+            cin >> price;
+
+            cout << "Enter new stock: ";
+            cin >> stock;
+
+            cout << "Enter new production date (YYYY-MM-DD): ";
+            cin >> date;
+
+            if (adjustProduct(products, id, price, stock, date)) {
+                cout << "Product adjusted successfully!\n";
+                saveProducts(products, "products.txt");
+            }
+            else {
+                cout << "Product not found or invalid information!\n";
+            }
+
+            break;
+        }
 
         case 4: {
             string productID;
@@ -83,6 +133,7 @@ void adminMenu(LinkedList<Product>& products,
 
             if (products.deleteById(productID)) {
                 cout << "Product deleted successfully!\n";
+                saveProducts(products, "products.txt");
             }
             else {
                 cout << "Product not found!\n";
@@ -90,16 +141,19 @@ void adminMenu(LinkedList<Product>& products,
 
             break;
         }
-
         case 5:
             lowStockReport(products);
             break;
 
         case 6:
-            customerOrderCount(orders);
+            customerOrderCount(orderManager);
             break;
 
         case 7:
+            orderManager.displayAllOrders();
+            break;
+
+        case 8:
             cout << "Logging out...\n";
             break;
 
@@ -107,7 +161,7 @@ void adminMenu(LinkedList<Product>& products,
             cout << "Invalid choice! Try again.\n";
         }
 
-    } while (choice != 7);
+    } while (choice != 8);
 }
 
 void lowStockReport(LinkedList<Product>& products)
@@ -145,22 +199,12 @@ void lowStockReport(LinkedList<Product>& products)
     }
 }
 
-void customerOrderCount(LinkedList<Order>& orders)
-{
-    string customerID;
-    int count = 0;
+void customerOrderCount(const OrderManager& orderManager) {
 
-    cout << "Enter customer ID: ";
+    string customerID;
+
+    cout << "Enter Customer ID: ";
     cin >> customerID;
 
-    orders.forEach([&](Order& order)
-        {
-            if (order.getCustomerID() == customerID)
-            {
-                count++;
-            }
-        });
-
-    cout << "\nCustomer ID: " << customerID << endl;
-    cout << "Total Orders: " << count << endl;
+    orderManager.hasOrders(customerID);
 }
