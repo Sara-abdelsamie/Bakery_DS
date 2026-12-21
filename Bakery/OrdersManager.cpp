@@ -149,13 +149,13 @@ void OrderManager::buyProduct(const string& customerID, LinkedList<Product>& pro
         }
         cout << p->getName() << ": " << avb << " available, " << p->getPrice() << " EGP each.\n";
 
-        int qty;    //check possible quantity to sell (0< and =<today's stock)
-            cout << "Enter quantity: ";
-            if (!(cin >> qty) || qty <= 0) {
-                cin.clear(); cin.ignore(10000, '\n');
-                cout << "Invalid quantity.\n";
-                if (nextStep(customerID, products, filename)) continue; return;
-            }
+        int qty;
+        while (true) {
+            qty = readPositiveInt("Enter quantity (0 to cancel): ");
+            if (qty == 0 || qty <= avb) break;
+            cout << "Sorry, only " << avb << " left in stock. Please enter another value.\n";
+        }
+        if (qty == 0) { if (nextStep(customerID, products, filename)) continue; return; }
             cin.ignore(10000, '\n');
             if (qty > avb) {
                 cout << "Sorry, only " << avb << " left in stock.\n";
@@ -219,12 +219,11 @@ void OrderManager::returnProduct(const string& customerID,LinkedList<Product>& p
        << ", refund " << qty * o->getUnitPrice() << " EGP.\nNew order total: " << o->getTotal() << " EGP\n";
 }
 
-int OrderManager::readPositiveInt(const string& prompt) {  //validates entered value is an integer and is more than zero
+int OrderManager::readPositiveInt(const string& prompt) {  //validates entered value is whole number and is more than zero
     int value;
     while (true) {
         cout << prompt;
-        if (cin >> value && value >= 0) { cin.ignore(10000, '\n'); return value; }
-        cout << "Invalid input. Enter a whole number (0 to cancel).\n";
+if (cin >> value && value >= 0 && cin.peek() == '\n') { cin.ignore(10000, '\n'); return value; }        cout << "Invalid input. Enter a whole number (0 to cancel).\n";
         cin.clear();
         cin.ignore(10000, '\n');
     }
