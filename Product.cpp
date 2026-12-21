@@ -29,9 +29,7 @@ void Product::setPrice(double p) { price = p; }
 void Product::setStock(int s) { stock = s; }
 void Product::setProductionDate(string d) { productionDate = d; }
 
-// Adds the 12 starting products from the project description.
-// Call it only when the list is empty after loading (first run).
-// IDs are generated automatically, so they come out as P2801 ... P2812 in this order.
+
 void addDefaultProducts(LinkedList<Product>& list, string date) {
     addProduct(list, "Bread loaf", 13, 12, date);
     addProduct(list, "Croissant", 16, 19, date);
@@ -47,7 +45,7 @@ void addDefaultProducts(LinkedList<Product>& list, string date) {
     addProduct(list, "Donut", 46, 17, date);
 }
 
-// Prints one product on one line; shows OUT OF STOCK when stock is 0 (Feature 2)
+// shows OUT OF STOCK when stock is 0 (Feature 2)
 void Product::display() const {
     cout << id << " | " << name << " | " << price << " EGP | Stock: ";
     if (stock == 0) cout << "OUT OF STOCK";
@@ -70,36 +68,60 @@ void Product::returnStock(int qty) {
 
 // Date must look like YYYY-MM-DD (your invalid test case for Feature 1)
 bool isValidDate(const string& d) {
-    if (d.length() != 10 || d[4] != '-' || d[7] != '-') return false;
+    if (d.length() != 10 || d[4] != '-' || d[7] != '-') {
+        return false;
+    }
     for (int i = 0; i < 10; i++) {
-        if (i == 4 || i == 7) continue;             // skip the dashes
-        if (d[i] < '0' || d[i] > '9') return false; // the rest must be digits
+        if (i == 4 || i == 7) {
+            continue;
+        }
+        if (d[i] < '0' || d[i] > '9') {
+            return false;
+        }
     }
     int month = stoi(d.substr(5, 2));
     int day = stoi(d.substr(8, 2));
+    if (month == 2 && day > 29) {
+        return false;
+    }
     return (month >= 1 && month <= 12 && day >= 1 && day <= 31);
 }
 
-// Finds the biggest existing ID number and adds 1 (starts at P2801).
-// Works after loading from a file, so no separate counter is needed.
 string generateProductID(const LinkedList<Product>& list) {
     int maxNumber = 2800;
     list.forEach([&](const Product& p) {
         int number = stoi(p.getID().substr(1)); // remove the 'P'
-        if (number > maxNumber) maxNumber = number;
+        if (number > maxNumber) {
+            maxNumber = number;
+        }
     });
     return "P" + to_string(maxNumber + 1);
 }
 
 // Adds a product with an auto-generated ID; false if the data is invalid
+// Adds a product with an auto-generated ID.
+// Returns false if the data is invalid or the product name already exists.
 bool addProduct(LinkedList<Product>& list, string name, double price, int stock, string date) {
     if (name == "" || price <= 0 || stock < 0 || !isValidDate(date)) return false;
+
+    // Look through the whole list to see if this name is already there
+    bool exists = false;
+    list.forEach([&](const Product& p) {
+        if (p.getName() == name) exists = true;
+    });
+
+    if (exists) {
+        cout << "Product already exists." << endl;
+        return false;   // nothing is added, so no duplicate
+    }
+
+    // Totally new product: generate an ID and add it
     Product p(generateProductID(list), name, price, stock, date);
     list.insertAtEnd(p);
     return true;
 }
 
-// Admin "adjust": replaces price, stock and production date of an existing product
+// admin adjusts product
 bool adjustProduct(LinkedList<Product>& list, string id, double price, int stock, string date) {
     Product* p = list.searchById(id);
     if (p == nullptr) return false;
@@ -113,8 +135,16 @@ bool adjustProduct(LinkedList<Product>& list, string id, double price, int stock
 // Feature 2: shows only products that can be bought today
 void displayAvailableProducts(const LinkedList<Product>& list) {
     list.forEach([](const Product& p) {
-        if (p.getStock() > 0) p.display();
+        if (p.getStock() > 0) {
+            p.display();
+        }
     });
+}
+
+// Removes all products from the list (frees every node).
+void clearProducts(LinkedList<Product>& list) {
+    list.clearAll();
+    cout << "All products have been cleared." << endl;
 }
 
 // File format: one product per line, fields split by '|'  e.g. P2801|Bread loaf|13|12|2026-12-20

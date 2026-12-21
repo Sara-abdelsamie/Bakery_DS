@@ -44,6 +44,7 @@ string generateProductID(const LinkedList<Product>& list);      // next free ID 
 bool addProduct(LinkedList<Product>& list, string name, double price, int stock, string date);
 bool adjustProduct(LinkedList<Product>& list, string id, double price, int stock, string date);
 void displayAvailableProducts(const LinkedList<Product>& list); // only stock > 0
+void clearProducts(LinkedList<Product>& list);   // deletes every product from the list
 void saveProducts(const LinkedList<Product>& list, const string& filename);
 void loadProducts(LinkedList<Product>& list, const string& filename);
 // Search / delete / display all are already in LinkedList:

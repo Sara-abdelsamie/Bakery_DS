@@ -8,7 +8,7 @@ int main() {
     if (products.isEmpty()) {                  // first run only: add a few products
         addDefaultProducts(products,  "2026-12-20");
     }
-
+    addProduct(products,"om ali",180.0,10, "2026-12-21");
     cout << "--- All products ---\n";
     products.displayAll();
 
@@ -26,8 +26,8 @@ int main() {
     cout << "\n--- Available today ---\n";
     displayAvailableProducts(products);
 
-    products.deleteById("P2802");
-    products.deleteById("P2814");// delete test
+    products.deleteById("P2802");// delete test
+
     saveProducts(products, "products.txt");     // save so it survives a restart
     return 0;
 }
